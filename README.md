@@ -2,7 +2,7 @@
 
 <div align="center">
   <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=25&pause=1200&color=005CF7&duration=2500&center=true&vCenter=true&width=520&lines=Hi+%F0%9F%91%8B%2C+I'm+Mahmoud+ElSayed;Flutter+Software+Engineer;Android+%7C+iOS+%7C+Web+%7C+Desktop;Clean+Architecture+%2B+BLoC%2FCubit;Node.js+%7C+Express+%7C+MongoDB;Linux+%26+Networking+enthusiast" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=25&pause=1200&color=005CF7&duration=2500&center=true&vCenter=true&width=520&lines=Hi+%F0%9F%91%8B%2C+I'm+Mahmoud+ElSayed;Software+Engineer;Android+%7C+iOS+%7C+Web+%7C+Desktop;Clean+Architecture+%2B+BLoC%2FCubit;Backend+Development+%7C+TypeScript;Linux+%26+Networking+enthusiast" alt="Typing SVG" />
   </a>
 
   <h3>A Flutter developer from Egypt 🇪🇬 <img src="https://media.giphy.com/media/WUlplcMpOCEmTGBtBW/giphy.gif" width="30"></h3>
@@ -18,7 +18,7 @@
 - 💼 Software Engineer — most of my work is **cross-platform apps with Flutter** (mobile & desktop)
 - 🏗️ I build with **Clean Architecture**, **BLoC / Cubit**, strict layer separation and a custom design system per project
 - 🖥️ Currently building **Flutter desktop** apps — including a booking/operations management system and **`timeboard_calendar`**, a zero-dependency Flutter calendar package (Month / Week / Day / Agenda views)
-- 🔗 Full-stack when needed: **Node.js + Express / NestJS + MongoDB** backends feeding my Flutter apps (file imports with Multer & SheetJS, auth & OTP flows)
+- 🔗 Full-stack when needed: **Backend development with TypeScript / JavaScript** — REST APIs, databases, file imports, auth & OTP flows feeding my Flutter apps
 - 🌱 Currently learning **Kotlin & Jetpack Compose** (side track alongside Flutter)
 - 🌐 Also into **IT & networking** — Cisco switching, port security, routers/APs and IP camera setups
 - 🐧 Daily driver: **Fedora Linux** + Fish shell
@@ -46,7 +46,7 @@
 
 #### ⚙️ Backend & Databases
 <p align="left">
-  <img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,js,mongodb,firebase,supabase,appwrite,mysql,sqlite&perline=10" alt="Backend" />
+  <img src="https://skillicons.dev/icons?i=nextjs,nestjs,express,ts,js,mongodb,firebase,supabase,appwrite,mysql,sqlite&perline=10" alt="Backend" />
 </p>
 
 #### 🧰 Tools & Workflow
