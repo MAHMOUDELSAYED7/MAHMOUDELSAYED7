@@ -9,7 +9,6 @@
 
   <img src="https://komarev.com/ghpvc/?username=MAHMOUDELSAYED7&label=Profile%20views&color=0e75b6&style=flat" alt="Profile views" />
   <a href="https://github.com/MAHMOUDELSAYED7?tab=followers"><img src="https://img.shields.io/github/followers/MAHMOUDELSAYED7?label=Followers&style=flat&color=0e75b6" alt="Followers" /></a>
-  <a href="https://github.com/tln-tech"><img src="https://img.shields.io/badge/Org-TLN%20Tech-005CF7?style=flat&logo=github" alt="TLN Tech" /></a>
 </div>
 
 ---
