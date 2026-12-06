@@ -1,20 +1,105 @@
 name: GitHub Profile Summary Cards
 
 on:
+  # بيشتغل مع أي push أو merge على main
+  push:
+    branches: [main]
+    paths-ignore:
+      - "profile-summary-card-output/**"
+  # تحديث تلقائي كل 12 ساعة
   schedule:
     - cron: "0 */12 * * *"
+  # تشغيل يدوي من تاب Actions
   workflow_dispatch:
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
+# ميشتغلش أكتر من run في نفس الوقت، والجديد يلغي القديم
+concurrency:
+  group: profile-cards-${{ github.ref }}
+  cancel-in-progress: true
 
-      - uses: vn7n24fzkq/github-profile-summary-cards@release
+permissions:
+  contents: write
+
+env:
+  OUTPUT_DIR: profile-summary-card-output
+  THEME: transparent
+
+jobs:
+  # ─────────────── CI: توليد الكروت والتأكد منها ───────────────
+  build:
+    name: Build cards
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate cards
+        uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           USERNAME: ${{ github.repository_owner }}
+          NAME: Mahmoud ElSayed
+          THEME: ${{ env.THEME }}
+          TIME_ZONE: Africa/Cairo
+          AUTO_PUSH: false
+
+      - name: Verify cards
+        run: |
+          dir="$OUTPUT_DIR/$THEME"
+          for f in 0-profile-details 2-most-commit-language 3-stats; do
+            if [ ! -s "$dir/$f.svg" ]; then
+              echo "::error::Missing card: $dir/$f.svg"
+              exit 1
+            fi
+            echo "✅ $f.svg"
+          done
+
+      - name: Upload cards artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: profile-cards
+          path: ${{ env.OUTPUT_DIR }}
+          retention-days: 7
+
+  # ─────────────── CD: رفع الكروت على main ───────────────
+  deploy:
+    name: Commit cards
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download cards artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: profile-cards
+          path: ${{ env.OUTPUT_DIR }}
+
+      - name: Commit & push if changed
+        id: commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUTPUT_DIR"
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes in cards."
+          else
+            git commit -m "chore: update profile summary cards [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Job summary
+        run: |
+          {
+            echo "## 📊 Profile Summary Cards"
+            echo "- **Trigger:** \`${{ github.event_name }}\`"
+            echo "- **Theme:** \`$THEME\`"
+            echo "- **Cards updated:** \`${{ steps.commit.outputs.changed }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
